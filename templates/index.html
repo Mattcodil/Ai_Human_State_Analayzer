@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human State Analyzer</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main>
+        <h1>Human State Analyzer</h1>
+        <p class="notice">
+            Frames are sent to this server, analysed and immediately discarded.
+            Results are estimates from appearance, not a measure of feelings or health.
+        </p>
+
+        <div id="stage" class="stage">
+            <video id="camera" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+        </div>
+
+        <div class="controls">
+            <button id="startCamera" type="button">Start Camera</button>
+            <button id="switchCamera" type="button" disabled>Switch Camera</button>
+        </div>
+
+        <p id="status" role="status">Waiting for camera...</p>
+
+        <section id="results" class="cards" hidden>
+            <article>
+                <h2>Emotion</h2>
+                <p id="emotion">-</p>
+                <ul id="emotionScores"></ul>
+            </article>
+            <article>
+                <h2>Expression</h2>
+                <p id="expression">-</p>
+            </article>
+            <article>
+                <h2>Head</h2>
+                <p id="head">-</p>
+                <small id="headAngles"></small>
+            </article>
+            <article>
+                <h2>Posture</h2>
+                <p id="pose">-</p>
+                <small id="poseAngles"></small>
+            </article>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+</body>
+</html>
