@@ -1,9 +1,10 @@
 import threading
+from html.parser import HTMLParser
 
 import pytest
 
 import config
-from app import create_app
+from app import PAGES, create_app
 from conftest import image_bytes
 
 
@@ -21,12 +22,65 @@ def post(client, data, content_type="image/jpeg"):
     return client.post("/api/analyze", data=data, content_type=content_type)
 
 
-def test_index_and_static_files(client):
-    page = client.get("/")
-    assert page.status_code == 200
-    assert b"Human State Analyzer" in page.data
-    assert client.get("/static/js/camera.js").status_code == 200
-    assert client.get("/static/css/style.css").status_code == 200
+PATHS = [url for url, _, _ in PAGES]
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.found = []
+
+    def handle_starttag(self, tag, attrs):
+        for name, value in attrs:
+            if name in {"href", "src", "data-api"}:
+                self.found.append(value)
+
+
+@pytest.mark.parametrize("path", PATHS)
+def test_page(client, path):
+    response = client.get(path)
+    assert response.status_code == 200
+    page = response.get_data(as_text=True)
+    assert '<html lang="fa" dir="rtl">' in page
+    # The CSP forbids inline code and styles.
+    assert "style=" not in page and "onclick=" not in page and "<script>" not in page
+
+
+@pytest.mark.parametrize("path", PATHS + ["/nope"])
+def test_internal_links_resolve(client, path):
+    parser = Links()
+    parser.feed(client.get(path).get_data(as_text=True))
+    for link in parser.found:
+        if link.startswith("/") and link != "/api/analyze":
+            assert client.get(link.split("#")[0]).status_code == 200, link
+    assert set(PATHS) <= set(parser.found)
+
+
+def test_error_pages(client):
+    missing = client.get("/nope")
+    assert missing.status_code == 404
+    assert "صفحه پیدا نشد" in missing.get_data(as_text=True)
+    wrong = client.post("/about")
+    assert wrong.status_code == 405
+    assert "GET" in wrong.headers["Allow"]
+    assert "درخواست مجاز نیست" in wrong.get_data(as_text=True)
+
+
+def test_page_crash_shows_error_page(client, monkeypatch):
+    import app as module
+
+    real = module.render_template
+
+    def fail(name, **context):
+        if name == "about.html":
+            raise RuntimeError("secret detail")
+        return real(name, **context)
+
+    monkeypatch.setattr(module, "render_template", fail)
+    response = client.get("/about")
+    assert response.status_code == 500
+    assert "خطای داخلی" in response.get_data(as_text=True)
+    assert b"secret detail" not in response.data
 
 
 def test_security_headers(client):

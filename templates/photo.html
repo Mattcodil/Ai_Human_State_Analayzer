@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}تحلیل عکس{% endblock %}
+{% block content %}
+<h1>تحلیل عکس</h1>
+<p class="notice">عکس پیش از ارسال در مرورگر کوچک می‌شود و روی سرور ذخیره نمی‌شود.</p>
+<noscript><p class="warning">برای استفاده از این صفحه، JavaScript را فعال کنید.</p></noscript>
+
+<div class="actions">
+    <label class="button" for="file">انتخاب عکس</label>
+    <input id="file" class="visually-hidden" type="file" accept="image/*">
+</div>
+
+<p id="status" role="status" data-api="{{ url_for('analyze') }}">هنوز عکسی انتخاب نشده است.</p>
+<div id="stage" class="stage photo" hidden>
+    <canvas id="picture"></canvas>
+</div>
+{% include "_results.html" %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/photo.js') }}"></script>
+{% endblock %}

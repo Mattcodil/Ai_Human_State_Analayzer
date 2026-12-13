@@ -14,6 +14,22 @@ analysis runs on your own Flask server, on CPU.
 | Head pose: yaw, pitch, roll | Facial transformation matrix |
 | Posture: shoulder tilt, torso lean, raised hands | MediaPipe Pose (one person) |
 
+## Pages
+
+The interface is Persian (right to left).
+
+| URL | Page |
+| --- | --- |
+| `/` | Home |
+| `/camera` | Live camera analysis |
+| `/photo` | Analyse a photo |
+| `/guide` | Help and troubleshooting |
+| `/about` | About and limitations |
+| `/privacy` | Privacy |
+| `/api-docs` | API reference |
+
+Unknown addresses and server errors have their own pages.
+
 ## Quick start
 
 Requires Python 3.12 or newer.

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}دوربین زنده{% endblock %}
+{% block content %}
+<h1>تحلیل زنده با دوربین</h1>
+<p class="notice">هر فریم به سرور فرستاده، تحلیل و بلافاصله دور ریخته می‌شود.</p>
+<noscript><p class="warning">برای استفاده از این صفحه، JavaScript را فعال کنید.</p></noscript>
+
+<div id="stage" class="stage">
+    <video id="camera" autoplay playsinline muted></video>
+    <canvas id="overlay"></canvas>
+</div>
+
+<div class="actions">
+    <button id="startCamera" type="button">روشن کردن دوربین</button>
+    <button id="switchCamera" type="button" class="secondary" disabled>تعویض دوربین</button>
+</div>
+
+<p id="status" role="status" data-api="{{ url_for('analyze') }}">دوربین خاموش است.</p>
+{% include "_results.html" %}
+<p><a href="{{ url_for('guide') }}#problems">دوربین باز نمی‌شود؟</a></p>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+{% endblock %}

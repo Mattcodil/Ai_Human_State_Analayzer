@@ -18,6 +18,23 @@ from src.utils.logger import setup_logging
 
 log = logging.getLogger(__name__)
 
+# URL, endpoint name and template of every page.
+PAGES = (
+    ("/", "home", "home.html"),
+    ("/camera", "camera", "camera.html"),
+    ("/photo", "photo", "photo.html"),
+    ("/guide", "guide", "guide.html"),
+    ("/about", "about", "about.html"),
+    ("/privacy", "privacy", "privacy.html"),
+    ("/api-docs", "api_docs", "api.html"),
+)
+
+ERROR_PAGES = {
+    404: ("صفحه پیدا نشد", "نشانی را بررسی کنید."),
+    405: ("درخواست مجاز نیست", "این نشانی چنین درخواستی را نمی‌پذیرد."),
+    500: ("خطای داخلی", "مشکلی پیش آمد. کمی بعد دوباره تلاش کنید."),
+}
+
 SECURITY_HEADERS = {
     "Content-Security-Policy": (
         "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; "
@@ -44,9 +61,12 @@ def create_app(processor=None):
 
     slots = threading.BoundedSemaphore(config.MAX_PENDING)
 
-    @app.get("/")
-    def index():
-        return render_template("index.html")
+    for url, endpoint, template in PAGES:
+        app.add_url_rule(url, endpoint, lambda template=template: render_template(template))
+
+    def error_page(code):
+        title, message = ERROR_PAGES[code]
+        return render_template("error.html", code=code, title=title, message=message), code
 
     @app.get("/healthz")
     def health():
@@ -76,12 +96,18 @@ def create_app(processor=None):
     def http_error(error):
         if request.path.startswith("/api/"):
             return jsonify(error=error.description), error.code
+        if error.code in ERROR_PAGES:
+            page, code = error_page(error.code)
+            headers = [h for h in error.get_headers() if h[0] != "Content-Type"]
+            return page, code, headers
         return error
 
     @app.errorhandler(Exception)
     def unexpected_error(error):
         log.exception("Unhandled error")
-        return jsonify(error="Internal server error."), 500
+        if request.path.startswith("/api/"):
+            return jsonify(error="Internal server error."), 500
+        return error_page(500)
 
     @app.after_request
     def add_headers(response):
