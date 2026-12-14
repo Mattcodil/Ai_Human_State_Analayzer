@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="تحلیل زنده‌ی احساس ظاهری، وضعیت سر و بدن با دوربین یا عکس">
+    <meta name="theme-color" content="#3346d3">
+    <title>{% block title %}{% endblock %} | تحلیلگر حالت انسان</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</head>
+<body>
+    <a class="skip" href="#content">رفتن به متن اصلی</a>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='favicon.svg') }}" alt="" width="30" height="30">
+            تحلیلگر حالت
+        </a>
+        <nav aria-label="منوی اصلی">
+            {% for endpoint, label in [
+                ('home', 'خانه'), ('camera', 'دوربین زنده'), ('photo', 'تحلیل عکس'),
+                ('guide', 'راهنما'), ('about', 'درباره')
+            ] %}
+            <a href="{{ url_for(endpoint) }}"
+               {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+            {% endfor %}
+        </nav>
+        <button id="themeToggle" class="icon-button" type="button" aria-label="تغییر پوسته‌ی روشن و تیره">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>
+            </svg>
+        </button>
+    </header>
+
+    <main id="content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>نتایج از روی ظاهر برآورد می‌شوند و احساس واقعی یا سلامت را اندازه نمی‌گیرند.</p>
+        <p class="links">
+            <a href="{{ url_for('privacy') }}">حریم خصوصی</a>
+            <a href="{{ url_for('api_docs') }}">مستندات API</a>
+            <a href="https://github.com/Mattcodil/Ai_Human_State_Analayzer" rel="noopener">کد منبع</a>
+        </p>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,30 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y libgl1 libegl1 libgles2
+      - run: pip install -r requirements-dev.txt
+      - run: python scripts/download_models.py
+      - run: ruff check . && ruff format --check .
+      - run: pytest -ra
+      - run: node --test tests/js/*.test.js
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t human-state .
+      - run: |
+          docker run -d --name app -p 5000:5000 human-state
+          curl --retry 30 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:5000/healthz

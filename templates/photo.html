@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}تحلیل عکس{% endblock %}
+{% block content %}
+<h1>تحلیل عکس</h1>
+<noscript><p class="warning">برای استفاده از این صفحه، JavaScript را فعال کنید.</p></noscript>
+
+<div id="drop" class="dropzone">
+    <p>عکس را اینجا بکشید، جای‌گذاری کنید (Ctrl+V) یا انتخاب کنید.</p>
+    <div class="actions">
+        <input id="file" class="visually-hidden" type="file" accept="image/*">
+        <label class="button" for="file">انتخاب عکس</label>
+        <button id="sample" type="button" class="secondary"
+                data-src="{{ url_for('static', filename='img/example.jpg') }}">امتحان با عکس نمونه</button>
+    </div>
+    <small>عکس در مرورگر کوچک می‌شود و روی سرور ذخیره نمی‌شود.</small>
+</div>
+
+<p id="status" role="status" data-api="{{ url_for('analyze') }}">هنوز عکسی انتخاب نشده است.</p>
+<div class="workspace">
+    <div class="viewer">
+        <div id="stage" class="stage photo" hidden>
+            <canvas id="picture"></canvas>
+        </div>
+    </div>
+    <div id="report" hidden>
+        {% include "_results.html" %}
+        <div class="toolbar">
+            <button id="savePicture" type="button" class="secondary">ذخیره‌ی تصویر</button>
+            <button id="saveJson" type="button" class="secondary">دریافت JSON</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/session.js') }}"></script>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/photo.js') }}"></script>
+{% endblock %}
