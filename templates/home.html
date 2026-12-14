@@ -2,27 +2,33 @@
 {% block title %}خانه{% endblock %}
 {% block content %}
 <section class="hero">
-    <h1>حالت چهره و بدن را همان لحظه ببینید</h1>
-    <p>دوربین گوشی یا رایانه را روشن کنید، یا یک عکس انتخاب کنید. بدون ثبت‌نام و نصب.</p>
-    <div class="actions">
-        <a class="button" href="{{ url_for('camera') }}">شروع با دوربین</a>
-        <a class="button secondary" href="{{ url_for('photo') }}">تحلیل یک عکس</a>
+    <div>
+        <h1>چهره و نشستن‌تان را زنده ببینید</h1>
+        <p class="lead">دوربین را روشن کنید تا احساس ظاهری، جهت سر و وضعیت بدن همان لحظه نمایش داده شود. ثبت‌نام و نصب لازم نیست.</p>
+        <div class="actions">
+            <a class="button" href="{{ url_for('camera') }}">شروع با دوربین</a>
+            <a class="button secondary" href="{{ url_for('photo') }}">تحلیل یک عکس</a>
+        </div>
     </div>
+    <figure class="specimen">
+        <div class="frame">
+            <img src="{{ url_for('static', filename='img/example.jpg') }}" width="512" height="512"
+                 alt="نمونه‌ی تحلیل: چهره‌ی خندان یک فضانورد که دور آن نشانه‌گذاری شده است">
+            <svg viewBox="0 0 512 512" aria-hidden="true">
+                <path d="M178 96v-22h22M250 74h22v22M178 156v22h22M250 178h22v-22"/>
+            </svg>
+            <span class="tag">شادی ۱۰۰٪</span>
+        </div>
+        <figcaption>نمونه‌ی خروجی روی عکس Eileen Collins (NASA)</figcaption>
+    </figure>
 </section>
 
-<h2>چه چیزهایی تحلیل می‌شود؟</h2>
-<section class="cards">
-    <article><h3>احساس ظاهری</h3><p>هشت دسته (خنثی، شادی، تعجب، غم، خشم، انزجار، ترس، تحقیر) همراه درصد اطمینان.</p></article>
-    <article><h3>حالت صورت</h3><p>لبخند، چشم‌های بسته، دهان باز و ابروهای بالا رفته.</p></article>
-    <article><h3>وضعیت سر</h3><p>چرخش به چپ و راست، بالا و پایین، و کج شدن سر.</p></article>
-    <article><h3>وضعیت بدن</h3><p>کجی شانه‌ها، خم شدن بالاتنه و دست‌های بالا برده.</p></article>
-</section>
-
-<h2>سه قدم ساده</h2>
-<ol class="steps">
-    <li>صفحه‌ی <a href="{{ url_for('camera') }}">دوربین زنده</a> را باز کنید.</li>
-    <li>دکمه‌ی «روشن کردن دوربین» را بزنید و اجازه‌ی دسترسی بدهید.</li>
-    <li>روبه‌روی دوربین و در نور مناسب بنشینید.</li>
-</ol>
+<h2>چه چیزی می‌بینید</h2>
+<dl class="signals">
+    <div><dt>احساس ظاهری</dt><dd>هشت حالت با درصد هر کدام، به‌همراه لبخند، چشم‌بسته، دهان باز و ابرو بالا.</dd></div>
+    <div><dt>جهت سر</dt><dd>یک نشانگر زنده که چرخش، بالا و پایین و کجی سر را دنبال می‌کند.</dd></div>
+    <div><dt>وضعیت نشستن</dt><dd>حالت صافِ خودتان را ثبت کنید تا اگر مدتی خم ماندید، یادآوری شود.</dd></div>
+    <div><dt>خلاصه‌ی جلسه</dt><dd>نوار رنگی احساس‌ها در طول زمان، درصد لبخند و خروجی CSV.</dd></div>
+</dl>
 <p class="notice">پیش از تحلیل چهره‌ی دیگران، از آن‌ها اجازه بگیرید.</p>
 {% endblock %}

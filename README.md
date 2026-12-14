@@ -30,7 +30,21 @@ The interface is Persian (right to left).
 
 Unknown addresses and server errors have their own pages.
 
+## Using the site
+
+- Live camera: smoothed readings, all emotion scores, a head-direction indicator,
+  a session timeline with summary and CSV export, snapshots, pause and camera choice.
+- "I am sitting straight" calibration and a reminder after a long slouch.
+- Photo analysis by file picker, drag and drop or paste; save the annotated
+  picture or the JSON.
+- Light and dark themes; can be added to a phone's home screen.
+
+The font is [Vazirmatn](https://github.com/rastikerdar/vazirmatn) (OFL, see
+`static/fonts/OFL.txt`).
+
 ## Quick start
+
+On Windows you can simply double-click `run.bat`.
 
 Requires Python 3.12 or newer.
 
@@ -93,6 +107,7 @@ Environment variables or a `.env` file; see `.env.example`.
 ```bash
 ruff check . && ruff format --check .
 pytest
+node --test tests/js/*.test.js
 ```
 
 The tests that use the real models are skipped if the models are not downloaded.

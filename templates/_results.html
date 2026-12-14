@@ -1,21 +1,32 @@
-<section id="results" class="cards" hidden>
-    <article>
+<div class="readout">
+    <section class="panel emotion-panel">
         <h2>احساس ظاهری</h2>
-        <p id="emotion">-</p>
-        <ul id="emotionScores"></ul>
-    </article>
-    <article>
-        <h2>حالت صورت</h2>
-        <p id="expression">-</p>
-    </article>
-    <article>
-        <h2>وضعیت سر</h2>
-        <p id="head">-</p>
-        <small id="headAngles"></small>
-    </article>
-    <article>
+        <p class="big" id="emotion">-</p>
+        <small id="confidence"></small>
+        <ul id="emotionBars" class="bars"></ul>
+        <ul id="expression" class="chips">
+            <li data-key="smiling">لبخند</li>
+            <li data-key="eyes_closed">چشم‌بسته</li>
+            <li data-key="mouth_open">دهان باز</li>
+            <li data-key="brows_raised">ابرو بالا</li>
+        </ul>
+    </section>
+    <section class="panel">
+        <h2>جهت سر</h2>
+        <div class="compass-row">
+            <svg class="compass" viewBox="-60 -60 120 120" role="img" aria-label="نشانگر جهت سر">
+                <circle r="56"/><circle r="28"/><path d="M-56 0H56M0-56V56"/>
+                <g id="compassHead" class="off"><circle r="11"/><path d="M-11 0H11M0 0V7"/></g>
+            </svg>
+            <div>
+                <p class="big" id="head">-</p>
+                <small id="headAngles"></small>
+            </div>
+        </div>
+    </section>
+    <section class="panel">
         <h2>وضعیت بدن</h2>
-        <p id="pose">-</p>
+        <p class="big" id="pose">-</p>
         <small id="poseAngles"></small>
-    </article>
-</section>
+    </section>
+</div>

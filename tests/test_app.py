@@ -143,7 +143,8 @@ def test_busy_server_returns_503(monkeypatch):
     first.start()
     assert entered.wait(5)
     try:
-        assert post(app.test_client(), image_bytes()).status_code == 503
+        response = post(app.test_client(), image_bytes())
+        assert (response.status_code, response.json["code"]) == (503, "busy")
     finally:
         release.set()
         first.join()
@@ -165,4 +166,6 @@ def test_missing_models(tmp_path, monkeypatch):
     client = create_app().test_client()
     assert client.get("/").status_code == 200
     assert client.get("/healthz").status_code == 503
-    assert post(client, image_bytes()).status_code == 503
+    response = post(client, image_bytes())
+    assert response.status_code == 503
+    assert response.json["code"] == "no_models"

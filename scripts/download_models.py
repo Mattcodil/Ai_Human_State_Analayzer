@@ -4,6 +4,7 @@ import shutil
 import sys
 import urllib.request
 from pathlib import Path
+from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -18,17 +19,23 @@ def download(model, model_dir):
         return True
 
     partial = target.with_name(target.name + ".part")
-    print(f"download {model.name}")
     try:
-        with urllib.request.urlopen(model.url, timeout=60) as response, open(partial, "wb") as out:
-            shutil.copyfileobj(response, out)
-        if models.sha256_of(partial) != model.sha256:
-            print(f"ERROR    checksum mismatch for {model.name}", file=sys.stderr)
-            return False
-        partial.replace(target)
-        return True
-    except OSError as error:
-        print(f"ERROR    {model.name}: {error}", file=sys.stderr)
+        for url in model.urls:
+            print(f"download {model.name} from {urlsplit(url).hostname}")
+            try:
+                with (
+                    urllib.request.urlopen(url, timeout=60) as response,
+                    open(partial, "wb") as out,
+                ):
+                    shutil.copyfileobj(response, out)
+            except OSError as error:
+                print(f"ERROR    {model.name}: {error}", file=sys.stderr)
+                continue
+            if models.sha256_of(partial) != model.sha256:
+                print(f"ERROR    checksum mismatch for {model.name}", file=sys.stderr)
+                continue
+            partial.replace(target)
+            return True
         return False
     finally:
         partial.unlink(missing_ok=True)

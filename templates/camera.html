@@ -1,25 +1,61 @@
 {% extends "base.html" %}
 {% block title %}دوربین زنده{% endblock %}
 {% block content %}
-<h1>تحلیل زنده با دوربین</h1>
-<p class="notice">هر فریم به سرور فرستاده، تحلیل و بلافاصله دور ریخته می‌شود.</p>
+<h1 class="visually-hidden">تحلیل زنده با دوربین</h1>
 <noscript><p class="warning">برای استفاده از این صفحه، JavaScript را فعال کنید.</p></noscript>
 
-<div id="stage" class="stage">
-    <video id="camera" autoplay playsinline muted></video>
-    <canvas id="overlay"></canvas>
+<div class="workspace">
+    <div class="viewer">
+        <div id="stage" class="stage">
+            <video id="camera" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+            <p id="badge" class="badge" aria-hidden="true" hidden></p>
+            <p class="placeholder">دوربین خاموش است.<br>تصویر فقط با زدن دکمه روشن می‌شود.</p>
+        </div>
+        <div class="statusbar">
+            <p id="status" role="status" data-api="{{ url_for('analyze') }}">آماده برای شروع.</p>
+            <small id="latency"></small>
+        </div>
+        <div class="toolbar">
+            <button id="startCamera" type="button">روشن کردن دوربین</button>
+            <button id="pause" type="button" class="secondary" disabled>توقف تصویر</button>
+            <button id="switchCamera" type="button" class="secondary" disabled>تعویض دوربین</button>
+            <button id="snapshot" type="button" class="secondary" disabled>ذخیره‌ی تصویر</button>
+            <button id="calibrate" type="button" class="secondary" disabled>الان صاف نشسته‌ام</button>
+            <button id="resetBaseline" type="button" class="link" hidden>پاک کردن تنظیم صاف</button>
+        </div>
+        <details class="settings">
+            <summary>تنظیمات</summary>
+            <label><input type="checkbox" data-setting="box"> کادر چهره</label>
+            <label><input type="checkbox" data-setting="skeleton"> خطوط بدن</label>
+            <label><input type="checkbox" data-setting="mirror"> حالت آینه‌ای دوربین جلو</label>
+            <label><input type="checkbox" data-setting="reminder"> یادآور وضعیت نشستن</label>
+            <label><input type="checkbox" data-setting="sound"> صدای یادآور</label>
+            <label id="deviceRow" hidden>دوربین <select id="device"></select></label>
+        </details>
+        <a href="{{ url_for('guide') }}#problems">دوربین باز نمی‌شود؟</a>
+    </div>
+    {% include "_results.html" %}
 </div>
 
-<div class="actions">
-    <button id="startCamera" type="button">روشن کردن دوربین</button>
-    <button id="switchCamera" type="button" class="secondary" disabled>تعویض دوربین</button>
-</div>
-
-<p id="status" role="status" data-api="{{ url_for('analyze') }}">دوربین خاموش است.</p>
-{% include "_results.html" %}
-<p><a href="{{ url_for('guide') }}#problems">دوربین باز نمی‌شود؟</a></p>
+<section class="panel session">
+    <div class="session-head">
+        <h2>این جلسه</h2>
+        <button id="exportCsv" type="button" class="secondary" disabled>دریافت CSV</button>
+    </div>
+    <canvas id="tape" role="img" aria-label="نوار احساس در طول زمان؛ جدیدترین لحظه سمت چپ است"></canvas>
+    <dl class="stats">
+        <div><dt>مدت</dt><dd id="sumTime">-</dd></div>
+        <div><dt>احساس غالب</dt><dd id="sumEmotion">-</dd></div>
+        <div><dt>زمان با لبخند</dt><dd id="sumSmile">-</dd></div>
+        <div><dt>نشستن صاف</dt><dd id="sumPosture">-</dd></div>
+    </dl>
+    <small>داده‌های جلسه فقط در همین صفحه می‌مانند و با روشن کردن دوباره‌ی دوربین پاک می‌شوند.</small>
+</section>
+<p id="toast" role="alert"></p>
 {% endblock %}
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/session.js') }}"></script>
 <script src="{{ url_for('static', filename='js/common.js') }}"></script>
 <script src="{{ url_for('static', filename='js/camera.js') }}"></script>
 {% endblock %}

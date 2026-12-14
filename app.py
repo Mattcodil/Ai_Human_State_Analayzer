@@ -81,9 +81,18 @@ def create_app(processor=None):
         if request.mimetype not in {"image/jpeg", "image/png"}:
             return jsonify(error="Send a JPEG or PNG image as the request body."), 415
         if processor is None:
-            return jsonify(error="The server is not ready: model files are missing."), 503
+            return (
+                jsonify(
+                    error="The server is not ready: model files are missing.", code="no_models"
+                ),
+                503,
+            )
         if not slots.acquire(blocking=False):
-            return jsonify(error="The server is busy, try again."), 503, {"Retry-After": "1"}
+            return (
+                jsonify(error="The server is busy, try again.", code="busy"),
+                503,
+                {"Retry-After": "1"},
+            )
         try:
             frame = decode_image(request.get_data(cache=False), config.MAX_IMAGE_PIXELS)
             return jsonify(processor.process(frame))
