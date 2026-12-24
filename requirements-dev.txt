@@ -1,0 +1,4 @@
+-r requirements.txt
+cryptography==51.0.1  # self-signed HTTPS for phone testing
+pytest==9.2.0
+ruff==0.17.7

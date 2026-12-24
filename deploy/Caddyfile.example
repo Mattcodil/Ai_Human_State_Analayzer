@@ -1,0 +1,5 @@
+# HTTPS reverse proxy with automatic certificates (https://caddyserver.com).
+# Replace the domain, then run the app with: docker run -p 127.0.0.1:5000:5000 human-state
+analyzer.example.com {
+    reverse_proxy 127.0.0.1:5000
+}

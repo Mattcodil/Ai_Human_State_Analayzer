@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}مستندات API{% endblock %}
+{% block content %}
+<article class="prose">
+    <h1>مستندات API</h1>
+
+    <h2>تحلیل تصویر</h2>
+    <p><code dir="ltr">POST {{ url_for('analyze') }}</code></p>
+    <p>بدنه‌ی درخواست خودِ فایل JPEG یا PNG است و <code>Content-Type</code> باید با آن یکی باشد.</p>
+    <pre dir="ltr"><code>curl -H "Content-Type: image/jpeg" --data-binary @photo.jpg \
+  {{ url_for('analyze', _external=True) }}</code></pre>
+
+    <p>با <code dir="ltr">?pose=0</code> در نشانی، تشخیص بدن انجام نمی‌شود و پردازش حدود نصف زمان می‌برد؛ <code>pose</code> همه‌ی افراد <code>null</code> است. صفحه‌ی دوربین بدن را فقط هر سه فریم یک بار می‌خواهد.</p>
+
+    <h2>پاسخ</h2>
+    <p>اگر چهره یا بدن پیدا نشود، مقدار آن <code>null</code> است. مختصات بین ۰ و ۱ و زاویه‌ها به درجه‌اند.</p>
+    <p><code>people</code> فهرست همه‌ی افراد از چپ به راست است (حداکثر <code>MAX_PEOPLE</code> نفر، پیش‌فرض ۴). هر نفر <code>face</code> و <code>pose</code> خودش را دارد و اگر یکی پیدا نشود <code>null</code> است. <code>face</code> و <code>pose</code> بیرونی همان نفر اصلی (بزرگ‌ترین چهره) هستند.</p>
+    <pre dir="ltr"><code>{
+  "face": {
+    "box": [0.35, 0.14, 0.53, 0.35],
+    "emotion": {"label": "happiness", "confidence": 0.98, "scores": {}},
+    "expression": {"smiling": true, "eyes_closed": false,
+                   "mouth_open": false, "brows_raised": false},
+    "head": {"yaw": -0.5, "pitch": 14.8, "roll": -3.6,
+             "direction": "facing forward"}
+  },
+  "pose": null,
+  "people": [{"face": {"...": "..."}, "pose": null}],
+  "quality": {"brightness": 0.6, "sharpness": 0.08, "face_width": 0.18,
+              "issues": []}
+}</code></pre>
+    <p><code>quality</code> می‌گوید تصویر چقدر برای تحلیل مناسب است. <code>issues</code> می‌تواند شامل <code>dark</code>، <code>bright</code>، <code>blurry</code> و <code>small_face</code> باشد. روشنایی (۰ تا ۱) و تیزی روی صورت اصلی سنجیده می‌شوند و <code>face_width</code> عرض آن نسبت به عرض تصویر است (بدون چهره <code>null</code>).</p>
+
+    <h2>کدهای خطا</h2>
+    <ul>
+        <li><code>400</code> تصویر نامعتبر یا با وضوح بیش از حد</li>
+        <li><code>413</code> حجم بیش از حد</li>
+        <li><code>415</code> نوع محتوای نادرست</li>
+        <li><code>503</code> سرور مشغول است یا آماده نیست</li>
+    </ul>
+
+    <h2>سلامت سرور</h2>
+    <p><a href="{{ url_for('health') }}" dir="ltr">GET {{ url_for('health') }}</a></p>
+</article>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}درباره{% endblock %}
+{% block content %}
+<article class="prose">
+    <h1>درباره‌ی پروژه</h1>
+    <p>تحلیلگر حالت انسان (Human State Analyzer) نشانه‌های ظاهریِ چهره و بدن را از تصویر می‌خواند. تحلیل روی سرور خود برنامه و با پردازنده‌ی معمولی انجام می‌شود.</p>
+
+    <h2>فناوری‌ها</h2>
+    <ul>
+        <li>Python و Flask</li>
+        <li>MediaPipe برای نقاط چهره و بدن</li>
+        <li>مدل FER+ و OpenCV برای دسته‌بندی احساس</li>
+    </ul>
+
+    <h2>محدودیت‌ها</h2>
+    <ul>
+        <li>حالت ظاهری چهره لزوماً احساس واقعی نیست.</li>
+        <li>دقت به نور، زاویه و خودِ فرد بستگی دارد.</li>
+        <li>این سایت نباید برای استخدام، نمره‌دهی، نظارت، تشخیص پزشکی یا تصمیم‌های مشابه استفاده شود.</li>
+    </ul>
+
+    <h2>ارتباط و گزارش خطا</h2>
+    <p><a href="https://github.com/Mattcodil/Ai_Human_State_Analayzer/issues" rel="noopener">ثبت مشکل یا پیشنهاد در GitHub</a></p>
+</article>
+{% endblock %}
